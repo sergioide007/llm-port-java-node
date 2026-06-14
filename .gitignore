@@ -1,0 +1,19 @@
+# Java / Maven
+target/
+out/
+*.class
+
+# Node / TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env & secrets — never commit API keys
+.env
+.env.*
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

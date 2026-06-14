@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "outDir": "dist",
+    "rootDir": "src",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "declaration": true
+  },
+  "include": ["src/**/*.ts"],
+  // The real provider adapters are the only files that import a vendor SDK. They
+  // are excluded from the default build so the core, the Fake, the demo and the
+  // tests compile and run with no provider installed — "the model is a detail".
+  // To compile them, install the SDKs and use tsconfig.adapters.json (see README).
+  "exclude": ["src/anthropicAdapter.ts", "src/openaiAdapter.ts"]
+}

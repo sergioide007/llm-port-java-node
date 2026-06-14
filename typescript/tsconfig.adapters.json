@@ -1,0 +1,7 @@
+{
+  // Compile the real provider adapters too. Use this only after installing the
+  // SDKs you need:  npm install @anthropic-ai/sdk openai
+  // Then:           npx tsc -p tsconfig.adapters.json
+  "extends": "./tsconfig.json",
+  "exclude": []
+}
