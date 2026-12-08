@@ -1,0 +1,49 @@
+{
+  "_nota": "Sin price, un proveedor en la nube se rechaza (PRICE_MISSING): completa los precios vigentes de tu proveedor. Los ids de Gemini y Anthropic están verificados contra la API (2026-12); confirma los precios.",
+  "chain": [
+    "gemini",
+    "ollama"
+  ],
+  "budgetUsd": 5.0,
+  "timeoutSeconds": 30,
+  "policy": {
+    "currency": "PEN",
+    "standardThreshold": "1000.00",
+    "reviewThreshold": "10000.00"
+  },
+  "providers": {
+    "gemini": {
+      "type": "openai-compatible",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "models": {
+        "FAST": "gemini-3.5-flash-lite",
+        "BALANCED": "gemini-3.5-flash",
+        "QUALITY": "gemini-3.5-flash"
+      }
+    },
+    "anthropic": {
+      "type": "anthropic",
+      "baseUrl": "https://api.anthropic.com",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "models": {
+        "FAST": "claude-haiku-5-5",
+        "BALANCED": "claude-sonnet-5-5",
+        "QUALITY": "claude-opus-5-5"
+      }
+    },
+    "ollama": {
+      "type": "openai-compatible",
+      "baseUrl": "http://localhost:11434/v1",
+      "models": {
+        "FAST": "llama3.2:3b",
+        "BALANCED": "llama3.2:3b",
+        "QUALITY": "llama3.2:3b"
+      },
+      "price": {
+        "inputPerMillionUsd": 0,
+        "outputPerMillionUsd": 0
+      }
+    }
+  }
+}

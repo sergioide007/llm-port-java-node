@@ -1,18 +1,21 @@
 {
   "name": "llm-port-ts",
-  "version": "1.0.0",
-  "description": "Clean Architecture LLM port with swappable provider adapters (TypeScript). Companion code for Código Sintético / Synthetic Code.",
+  "version": "2.0.0",
+  "description": "DDD + hexagonal LLM port: domain, application use cases and swappable provider adapters (TypeScript). Companion code for Código Sintético / Synthetic Code.",
   "type": "module",
   "license": "MIT",
   "author": "Sergio Perez Ruiz",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc",
     "demo": "tsc && node dist/demo.js",
     "test": "tsc && node --test \"dist/**/*.test.js\""
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
-    "@types/node": "^20.0.0"
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.11"
   },
   "peerDependencies": {
     "@anthropic-ai/sdk": "*",

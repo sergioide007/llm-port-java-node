@@ -1,0 +1,261 @@
+{
+ "version": "1",
+ "cases": [
+  {
+   "text": "{}",
+   "valid": true
+  },
+  {
+   "text": "[]",
+   "valid": true
+  },
+  {
+   "text": "{\"a\":1}",
+   "valid": true
+  },
+  {
+   "text": "[1,2,3]",
+   "valid": true
+  },
+  {
+   "text": "\"x\"",
+   "valid": true
+  },
+  {
+   "text": "-0",
+   "valid": true
+  },
+  {
+   "text": "1e5",
+   "valid": true
+  },
+  {
+   "text": "1.5E-3",
+   "valid": true
+  },
+  {
+   "text": "0.5",
+   "valid": true
+  },
+  {
+   "text": "true",
+   "valid": true
+  },
+  {
+   "text": "false",
+   "valid": true
+  },
+  {
+   "text": "null",
+   "valid": true
+  },
+  {
+   "text": "{\"a\":{\"b\":[{\"c\":null}]}}",
+   "valid": true
+  },
+  {
+   "text": "\"\\u00e1\\n\\\"\\\\\\/\"",
+   "valid": true
+  },
+  {
+   "text": " \t\r\n{ \"a\" : 1 }\r\n ",
+   "valid": true
+  },
+  {
+   "text": "\"\u00e1\u00f1\ud83d\ude00\"",
+   "valid": true
+  },
+  {
+   "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+   "valid": true
+  },
+  {
+   "text": "{\"a\":[1,{\"b\":2}],\"c\":\"d\"}",
+   "valid": true
+  },
+  {
+   "text": "\"\\ud83d\\ude00\"",
+   "valid": true
+  },
+  {
+   "text": "-1.25e+10",
+   "valid": true
+  },
+  {
+   "text": "",
+   "valid": false
+  },
+  {
+   "text": " ",
+   "valid": false
+  },
+  {
+   "text": "{",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":1",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":1,}",
+   "valid": false
+  },
+  {
+   "text": "[1,]",
+   "valid": false
+  },
+  {
+   "text": "[,1]",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":1}{\"b\":2}",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":1,\"a\":2}",
+   "valid": false
+  },
+  {
+   "text": "{a:1}",
+   "valid": false
+  },
+  {
+   "text": "{'a':1}",
+   "valid": false
+  },
+  {
+   "text": "01",
+   "valid": false
+  },
+  {
+   "text": "1.",
+   "valid": false
+  },
+  {
+   "text": ".5",
+   "valid": false
+  },
+  {
+   "text": "+1",
+   "valid": false
+  },
+  {
+   "text": "1e",
+   "valid": false
+  },
+  {
+   "text": "0x10",
+   "valid": false
+  },
+  {
+   "text": "NaN",
+   "valid": false
+  },
+  {
+   "text": "Infinity",
+   "valid": false
+  },
+  {
+   "text": "-",
+   "valid": false
+  },
+  {
+   "text": "\"abc",
+   "valid": false
+  },
+  {
+   "text": "\"\\x\"",
+   "valid": false
+  },
+  {
+   "text": "\"\\u12\"",
+   "valid": false
+  },
+  {
+   "text": "\"tab\there\"",
+   "valid": false
+  },
+  {
+   "text": "\"a\nb\"",
+   "valid": false
+  },
+  {
+   "text": "[1 2]",
+   "valid": false
+  },
+  {
+   "text": "{\"a\" 1}",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":}",
+   "valid": false
+  },
+  {
+   "text": "tru",
+   "valid": false
+  },
+  {
+   "text": "nul",
+   "valid": false
+  },
+  {
+   "text": "// c\n{}",
+   "valid": false
+  },
+  {
+   "text": "/* c */ {}",
+   "valid": false
+  },
+  {
+   "text": "{} x",
+   "valid": false
+  },
+  {
+   "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+   "valid": false
+  },
+  {
+   "text": "\ufeff{}",
+   "valid": false
+  },
+  {
+   "text": "\u00a0{}",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":1}\u0000",
+   "valid": false
+  },
+  {
+   "text": "[1,2",
+   "valid": false
+  },
+  {
+   "text": "{\"a\":[}",
+   "valid": false
+  },
+  {
+   "text": "\"\\\"",
+   "valid": false
+  },
+  {
+   "text": "truefalse",
+   "valid": false
+  },
+  {
+   "text": "[true false]",
+   "valid": false
+  },
+  {
+   "text": "-01",
+   "valid": false
+  },
+  {
+   "text": "1.e3",
+   "valid": false
+  }
+ ]
+}

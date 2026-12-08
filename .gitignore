@@ -1,19 +1,11 @@
-# Java / Maven
-target/
-out/
-*.class
-
-# Node / TypeScript
-node_modules/
-dist/
-*.tsbuildinfo
-
-# Env & secrets — never commit API keys
+node/node_modules/
+node/dist/
+java/out/
+*.bak
 .env
-.env.*
-
-# Editors / OS
-.idea/
+java/target/
+typescript/node_modules/
+typescript/dist/
+.alpaquitay/
 .vscode/
-.DS_Store
-Thumbs.db
+java/target-ide/
