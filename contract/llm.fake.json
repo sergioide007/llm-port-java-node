@@ -1,0 +1,18 @@
+{
+  "chain": [
+    "fake"
+  ],
+  "budgetUsd": 1.0,
+  "timeoutSeconds": 5,
+  "policy": {
+    "currency": "PEN",
+    "standardThreshold": "1000.00",
+    "reviewThreshold": "10000.00"
+  },
+  "providers": {
+    "fake": {
+      "type": "scripted",
+      "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"respuesta simulada\"}"
+    }
+  }
+}

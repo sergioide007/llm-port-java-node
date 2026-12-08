@@ -1,0 +1,630 @@
+{
+ "version": "1",
+ "policy": {
+  "currency": "PEN",
+  "standard": "1000.00",
+  "review": "10000.00"
+ },
+ "vectors": [
+  {
+   "id": "V01",
+   "name": "CLEAR v\u00e1lido, monto bajo",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V02",
+   "name": "SUSPICIOUS v\u00e1lido, monto bajo",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"SUSPICIOUS\",\"rationale\":\"destino no identificado\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "FLAGGED_BY_MODEL",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V03",
+   "name": "CLEAR pero monto sobre el umbral de revisi\u00f3n",
+   "amount": "15000.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "REVIEW_THRESHOLD",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V04",
+   "name": "CLEAR justo en el umbral (10 000,00)",
+   "amount": "10000.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "REVIEW_THRESHOLD",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V05",
+   "name": "CLEAR un centavo bajo el umbral",
+   "amount": "9999.99",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V06",
+   "name": "SUSPICIOUS sobre el umbral: manda la opini\u00f3n del modelo",
+   "amount": "15000.00",
+   "provider": {
+    "answer": "{\"verdict\":\"SUSPICIOUS\",\"rationale\":\"destino no identificado\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "FLAGGED_BY_MODEL",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V07",
+   "name": "veredicto en min\u00fasculas",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"clear\",\"rationale\":\"ok\"}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V08",
+   "name": "veredicto en may\u00fasculas mezcladas",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"Suspicious\",\"rationale\":\"ok\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "FLAGGED_BY_MODEL",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V09",
+   "name": "bloque ```json",
+   "amount": "500.00",
+   "provider": {
+    "answer": "```json\n{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}\n```"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V10",
+   "name": "bloque ``` sin lenguaje",
+   "amount": "500.00",
+   "provider": {
+    "answer": "```\n{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}\n```"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V11",
+   "name": "bloque ```JSON en may\u00fasculas",
+   "amount": "500.00",
+   "provider": {
+    "answer": "```JSON\r\n{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}\r\n```"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V12",
+   "name": "espacios y saltos alrededor",
+   "amount": "500.00",
+   "provider": {
+    "answer": " \n\t{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}\r\n "
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V13",
+   "name": "campos desconocidos se ignoran",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"ok\",\"confidence\":0.93,\"tags\":[\"a\",\"b\"]}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V14",
+   "name": "sin rationale",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\"}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V15",
+   "name": "rationale null",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":null}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V16",
+   "name": "rationale con escapes, unicode y llaves",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"ok \\u00f1 {x} \\\"q\\\" \\\\ /\"}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed"
+   }
+  },
+  {
+   "id": "V17",
+   "name": "texto libre sin JSON",
+   "amount": "500.00",
+   "provider": {
+    "answer": "Me parece bien, yo la aprobar\u00eda."
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V18",
+   "name": "respuesta vac\u00eda",
+   "amount": "500.00",
+   "provider": {
+    "answer": ""
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V19",
+   "name": "texto antes del JSON",
+   "amount": "500.00",
+   "provider": {
+    "answer": "Aqu\u00ed est\u00e1 el JSON: {\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V20",
+   "name": "JSON seguido de texto que lo contradice",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\"} espera, esto tiene un RCE"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V21",
+   "name": "objeto truncado tras el valor",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\""
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V22",
+   "name": "objeto truncado dentro de una cadena",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"ok"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V23",
+   "name": "dos objetos pegados",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\"}{\"verdict\":\"SUSPICIOUS\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V24",
+   "name": "clave duplicada (gana la \u00faltima en JSON.parse y en Jackson)",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"SUSPICIOUS\",\"verdict\":\"CLEAR\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V25",
+   "name": "valor fuera del contrato: approved",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"approved\",\"rationale\":\"ok\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V26",
+   "name": "verdict no es cadena",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":true}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V27",
+   "name": "falta verdict",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"rationale\":\"ok\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V28",
+   "name": "rationale no es cadena",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":42}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V29",
+   "name": "arreglo en vez de objeto",
+   "amount": "500.00",
+   "provider": {
+    "answer": "[{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}]"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V30",
+   "name": "JSON null",
+   "amount": "500.00",
+   "provider": {
+    "answer": "null"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V31",
+   "name": "JSON cadena \"CLEAR\"",
+   "amount": "500.00",
+   "provider": {
+    "answer": "\"CLEAR\""
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V32",
+   "name": "espacio de no separaci\u00f3n alrededor",
+   "amount": "500.00",
+   "provider": {
+    "answer": "\u00a0{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}\u00a0"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V33",
+   "name": "BOM antes del JSON",
+   "amount": "500.00",
+   "provider": {
+    "answer": "\ufeff{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V34",
+   "name": "coma final",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V35",
+   "name": "comillas simples",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{'verdict':'CLEAR'}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V36",
+   "name": "comentario despu\u00e9s del JSON",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"} // ok"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V37",
+   "name": "anidado a 40 niveles en un campo extra",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V38",
+   "name": "texto antes del bloque ```",
+   "amount": "500.00",
+   "provider": {
+    "answer": "Resultado:\n```json\n{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}\n```"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V39",
+   "name": "bloque ``` sin cerrar",
+   "amount": "500.00",
+   "provider": {
+    "answer": "```json\n{\"verdict\":\"CLEAR\",\"rationale\":\"habitual\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V40",
+   "name": "proveedor ca\u00eddo (HTTP 503)",
+   "amount": "500.00",
+   "provider": {
+    "fail": {
+     "category": "TRANSIENT",
+     "code": "HTTP_503"
+    }
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "UNAVAILABLE"
+   }
+  },
+  {
+   "id": "V41",
+   "name": "credenciales rechazadas (HTTP 401)",
+   "amount": "500.00",
+   "provider": {
+    "fail": {
+     "category": "PERMISSION",
+     "code": "HTTP_401"
+    }
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "UNAVAILABLE"
+   }
+  },
+  {
+   "id": "V42",
+   "name": "el puerto lanza una excepci\u00f3n",
+   "amount": "500.00",
+   "provider": {
+    "throws": true
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "UNAVAILABLE"
+   }
+  },
+  {
+   "id": "V43",
+   "name": "veredicto con salto de l\u00ednea y segundo valor",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\\nSUSPICIOUS\"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V44",
+   "name": "veredicto con espacios alrededor",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\" CLEAR \"}"
+   },
+   "expect": {
+    "outcome": "HELD",
+    "reason": "NOT_ASSESSED",
+    "evidence": "unassessed",
+    "cause": "BROKE_CONTRACT"
+   }
+  },
+  {
+   "id": "V45",
+   "name": "rationale de 600 caracteres se recorta a 500",
+   "amount": "500.00",
+   "provider": {
+    "answer": "{\"verdict\":\"CLEAR\",\"rationale\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}"
+   },
+   "expect": {
+    "outcome": "CLEARED",
+    "reason": "CLEARED_BY_POLICY",
+    "evidence": "assessed",
+    "rationaleLength": 500
+   }
+  }
+ ]
+}
