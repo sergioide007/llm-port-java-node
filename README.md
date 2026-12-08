@@ -1,7 +1,11 @@
 # El modelo es un detalle: el código de la charla, en Java y en Node
 
+[English version](README.en.md)
+
 Un puerto para LLMs con arquitectura limpia, escrito dos veces (Java y Node/TypeScript) y probado con **los mismos vectores de contrato**.
 El caso es una revisión de transferencias: el modelo opina, una regla determinista decide, y ante cualquier duda la transferencia queda retenida (`HELD`).
+
+La idea original está en el artículo *The Model Is a Detail* (ver [Artículo / Article](#artículo--article)): el modelo es un detalle reemplazable, el puerto y la regla son lo estable.
 
 ## Qué contiene
 
@@ -105,3 +109,18 @@ No verificado:
 - Un solo prompt, versionado como constante (`transfer-screening@1.1.0`). El bucle agéntico y MCP no están incluidos.
 - `maxOutputTokens` está fijado en 300 (`ScreeningService`). Los modelos de razonamiento pueden gastar ese tope pensando y devolver el JSON truncado: el contrato falla cerrado (`BROKE_CONTRACT`) y la cadena sigue, pero conviene revisar el parámetro por proveedor (`extraBody`) o el modelo elegido.
 - Las etiquetas de `cases.json` están en borrador. Con 14 casos sospechosos y 0 fallos, el techo al 95 % sigue siendo ~21 % (regla del tres).
+
+## Artículo / Article
+
+Este código acompaña al artículo donde nació la idea: el modelo es un detalle, y sobre esa idea se escribió todo lo demás (puerto + adaptadores, resultado sellado, el modelo opina y la regla decide).
+
+- 🇬🇧 *The Model Is a Detail: Clean Architecture for AI Agents* — Medium
+- 🇪🇸 *El modelo es un detalle: Clean Architecture para agentes de IA* — LinkedIn
+
+## Nota sobre los identificadores de modelo
+
+Los ids de modelo (p. ej. `claude-sonnet-4-6`) y las firmas de los SDK son **efímeros**. Lo estable es el patrón (puerto + adaptador). Verifica el SDK vigente del proveedor antes de desplegar.
+
+## Licencia
+
+MIT © Sergio Perez Ruiz. Ver [LICENSE](LICENSE).
